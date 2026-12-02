@@ -12,8 +12,12 @@ public class PlayerScript : MonoBehaviour
     [SerializeField] private float superJumpForceMultiplier = 10.0f;
     [SerializeField] private float superJumpChargeTime = 2.0f;
 
+    [Header("Scoring")]
+    [SerializeField] private float reboundBounciness = 0.965f;
+
     [Header("Component References")]
     [SerializeField] private TextMeshProUGUI chargeLabel;
+    [SerializeField] private PhysicsMaterial hoopBounceMaterial;
 
     // Components (Self)
     private Vector2 movement;
@@ -41,6 +45,8 @@ public class PlayerScript : MonoBehaviour
         mainCamera = GetComponentInChildren<Camera>();
 
         input = new InputSystem_Actions();
+
+        hoopBounceMaterial.bounciness = reboundBounciness;
     }
 
     void Update()
@@ -112,6 +118,10 @@ public class PlayerScript : MonoBehaviour
         {
             rigidbody.AddForce(bounceForceMultiplier * Vector3.up, ForceMode.VelocityChange);
         }
+        //else if (collision.gameObject.CompareTag("Hoop"))
+        //{
+        //    rigidbody.AddForce(-reboundForceMultiplier * rigidbody.linearVelocity.normalized, ForceMode.VelocityChange);
+        //}
     }
 
     void OnEnable()
