@@ -15,6 +15,11 @@ public class PlayerScript : MonoBehaviour
     [Header("Scoring")]
     [SerializeField] private float reboundBounciness = 0.965f;
 
+    [Header("Human Interaction")]
+    [SerializeField] private int minButtonMashes = 10;
+    [SerializeField] private int maxButtonMashes = 50;
+    [SerializeField] private float secondsInvincibilityAfterDribble = 1.0f;
+
     [Header("Component References")]
     [SerializeField] private TextMeshProUGUI chargeLabel;
     [SerializeField] private PhysicsMaterial hoopBounceMaterial;
@@ -27,11 +32,16 @@ public class PlayerScript : MonoBehaviour
 
     // Components (External)
     private Camera mainCamera;
+    private Transform defaultParent;
 
     // Private Variables
     private float charge;
     private float chargeTimer;
     private bool superJumpOnNextFixedUpdate;
+    private bool isBeingDribbled;
+    private float dribbledIVTimer;
+    private int requiredButtonMashes;
+    private int buttonMashes;
 
     // Private Readonly Variables
     private readonly int xHash = Animator.StringToHash("X");
@@ -43,6 +53,7 @@ public class PlayerScript : MonoBehaviour
         rigidbody = GetComponent<Rigidbody>();
 
         mainCamera = GetComponentInChildren<Camera>();
+        defaultParent = transform.parent;
 
         input = new InputSystem_Actions();
 
@@ -53,10 +64,21 @@ public class PlayerScript : MonoBehaviour
     {
         HandleAnimation();
         HandleSuperJump();
+
+        if (isBeingDribbled)
+        {
+            HandleDribbleEscape();
+        }
+        else if (dribbledIVTimer > 0)
+        {
+            dribbledIVTimer -= Time.deltaTime;
+        }
     }
 
     void FixedUpdate()
     {
+        if (isBeingDribbled) return;
+
         if (movement != Vector2.zero)
         {
             Vector3 force = speed * mainCamera.transform.TransformVector(movement);
@@ -86,7 +108,7 @@ public class PlayerScript : MonoBehaviour
 
     public void HandleSuperJump()
     {
-        if (input.Player.Jump.IsPressed())
+        if (!isBeingDribbled && input.Player.Jump.IsPressed())
         {
             if (charge < 1.0f)
             {
@@ -96,7 +118,7 @@ public class PlayerScript : MonoBehaviour
         else
         {
             // Super Jump!
-            if (charge >= 1.0f)
+            if (!isBeingDribbled && charge >= 1.0f)
             {
                 chargeTimer = 0.0f;
                 superJumpOnNextFixedUpdate = true;
@@ -110,6 +132,38 @@ public class PlayerScript : MonoBehaviour
 
         charge = Mathf.Clamp01(chargeTimer / superJumpChargeTime);
         chargeLabel.text = "Charge: " + Mathf.Round(charge * 100);
+    }
+
+    public void HandleDribbleEscape()
+    {
+        if (input.Player.Jump.WasPressedThisFrame())
+        {
+            buttonMashes++;
+
+            if (buttonMashes >= requiredButtonMashes)
+            {
+                isBeingDribbled = false;
+
+                dribbledIVTimer = secondsInvincibilityAfterDribble;
+
+                transform.parent = defaultParent;
+            }
+        }
+    }
+
+    public void LockToEnemy(Transform enemyTransform, Transform enemyTPPoint)
+    {
+        if (isBeingDribbled || dribbledIVTimer > 0) return;
+
+        isBeingDribbled = true;
+
+        transform.position = enemyTPPoint.position;
+        transform.parent = enemyTransform;
+
+        rigidbody.linearVelocity = Vector3.zero;
+
+        requiredButtonMashes = Random.Range(minButtonMashes, maxButtonMashes + 1);
+        buttonMashes = 0;
     }
 
     public void OnCollisionEnter(Collision collision)
