@@ -44,7 +44,7 @@ public class GameManager : MonoBehaviour
 
                 if (minutes < 0)
                 {
-                    gameOver = true;
+                    GameOver();
                 }
             }
         }
@@ -54,5 +54,10 @@ public class GameManager : MonoBehaviour
     {
         playerScore += playerIncrement;
         enemyScore += enemyIncrement;
+    }
+
+    public void GameOver()
+    {
+        gameOver = true;
     }
 }
