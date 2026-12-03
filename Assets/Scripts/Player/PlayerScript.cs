@@ -35,13 +35,20 @@ public class PlayerScript : MonoBehaviour
     private Transform defaultParent;
 
     // Private Variables
+    private Quaternion initialRotation;
+
     private float charge;
     private float chargeTimer;
     private bool superJumpOnNextFixedUpdate;
+
     private bool isBeingDribbled;
     private float dribbledIVTimer;
     private int requiredButtonMashes;
     private int buttonMashes;
+
+    private bool isBeingShot;
+    private Vector3 thisShotVector;
+    private float thisShotMultiplier;
 
     // Private Readonly Variables
     private readonly int xHash = Animator.StringToHash("X");
@@ -55,6 +62,8 @@ public class PlayerScript : MonoBehaviour
         mainCamera = GetComponentInChildren<Camera>();
         defaultParent = transform.parent;
 
+        initialRotation = transform.rotation;
+
         input = new InputSystem_Actions();
 
         hoopBounceMaterial.bounciness = reboundBounciness;
@@ -63,6 +72,7 @@ public class PlayerScript : MonoBehaviour
     void Update()
     {
         HandleAnimation();
+        HandleRotation();
         HandleSuperJump();
 
         if (isBeingDribbled)
@@ -77,6 +87,16 @@ public class PlayerScript : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (isBeingShot)
+        {
+            isBeingShot = false;
+
+            rigidbody.linearVelocity = Vector3.zero;
+            rigidbody.AddForce(thisShotMultiplier * thisShotVector.normalized, ForceMode.VelocityChange);
+
+            return;
+        }
+
         if (isBeingDribbled) return;
 
         if (movement != Vector2.zero)
@@ -106,9 +126,14 @@ public class PlayerScript : MonoBehaviour
         animator.SetFloat(yHash, movement.y);
     }
 
+    public void HandleRotation()
+    {
+        transform.rotation = initialRotation;
+    }
+
     public void HandleSuperJump()
     {
-        if (!isBeingDribbled && input.Player.Jump.IsPressed())
+        if (!isBeingDribbled && !isBeingShot && input.Player.Jump.IsPressed())
         {
             if (charge < 1.0f)
             {
@@ -136,7 +161,7 @@ public class PlayerScript : MonoBehaviour
 
     public void HandleDribbleEscape()
     {
-        if (input.Player.Jump.WasPressedThisFrame())
+        if (!isBeingShot && input.Player.Jump.WasPressedThisFrame())
         {
             buttonMashes++;
 
@@ -153,7 +178,7 @@ public class PlayerScript : MonoBehaviour
 
     public void LockToEnemy(Transform enemyTransform, Transform enemyTPPoint)
     {
-        if (isBeingDribbled || dribbledIVTimer > 0) return;
+        if (isBeingDribbled || isBeingShot || dribbledIVTimer > 0) return;
 
         isBeingDribbled = true;
 
@@ -166,11 +191,29 @@ public class PlayerScript : MonoBehaviour
         buttonMashes = 0;
     }
 
+    public void Shoot(Transform enemyShootTPPoint, Vector3 hoopPosition, float yDifference, float xDifference, float forceMult)
+    {
+        isBeingDribbled = false;
+        isBeingShot = true;
+
+        Vector3 force = hoopPosition - transform.position;
+        force.y += yDifference;
+        force.x += xDifference;
+
+        thisShotVector = force;
+        thisShotMultiplier = forceMult;
+
+        transform.position = enemyShootTPPoint.position;
+        transform.parent = defaultParent;
+    }
+
     public void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.CompareTag("Floor"))
         {
             rigidbody.AddForce(bounceForceMultiplier * Vector3.up, ForceMode.VelocityChange);
+
+            isBeingShot = false;
         }
         //else if (collision.gameObject.CompareTag("Hoop"))
         //{

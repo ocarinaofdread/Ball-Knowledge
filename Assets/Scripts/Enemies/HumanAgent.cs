@@ -1,0 +1,50 @@
+using UnityEngine;
+using UnityEngine.AI;
+
+public class HumanAgent : MonoBehaviour
+{
+    public static HumanAgent AgentWithBall = null;
+
+    // Publically-Accessible Fields
+    [HideInInspector()] public HumanStateMachine stateMachine;
+    public Transform playerTransform;
+    public Transform teleportPositionTransform;
+    public Transform shootTeleportPositionTransform;
+    public Transform hoopToShootTransform;
+    public NavMeshAgent navMeshAgent;
+    public HumanConfig config;
+    public bool displayStateChanges;
+
+    // Inspector Fields
+    [SerializeField] private HumanStateID initialState;
+
+    // Private Fields
+    
+
+    void Awake()
+    {
+        navMeshAgent = GetComponent<NavMeshAgent>();
+
+        stateMachine = new HumanStateMachine(this);
+        stateMachine.RegisterState(new HumanChasePlayerState());
+        stateMachine.RegisterState(new HumanCatchPlayerState());
+        stateMachine.RegisterState(new HumanDribbleState());
+        stateMachine.RegisterState(new HumanChaseHumanState());
+        stateMachine.RegisterState(new HumanShootState());
+
+        stateMachine.ChangeState(initialState);
+    }
+
+    void Update()
+    {
+        stateMachine.Update();
+    }
+
+    public void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            stateMachine.ChangeState(HumanStateID.CatchPlayer);
+        }
+    }
+}

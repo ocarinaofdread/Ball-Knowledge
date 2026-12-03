@@ -559,7 +559,7 @@ Camera:
     y: 0
     width: 1
     height: 1
-  near clip plane: 0.3
+  near clip plane: 0.1
   far clip plane: 1000
   field of view: 60.000004
   orthographic: 0
@@ -894,7 +894,7 @@ GameObject:
   - component: {fileID: 5156030060046723677}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1038,7 +1038,12 @@ MonoBehaviour:
   bounceForceMultiplier: 5
   superJumpForceMultiplier: 10
   superJumpChargeTime: 2
+  reboundBounciness: 0.965
+  minButtonMashes: 10
+  maxButtonMashes: 50
+  secondsInvincibilityAfterDribble: 1
   chargeLabel: {fileID: 0}
+  hoopBounceMaterial: {fileID: 13400000, guid: 45dcec495db02794c895fdcedc5862d7, type: 2}
 --- !u!1 &5678404773449234968
 GameObject:
   m_ObjectHideFlags: 0
