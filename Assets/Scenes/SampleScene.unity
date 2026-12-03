@@ -2098,7 +2098,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fee1cd2b25d796498fa6870ca76bdd6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  timeSeconds: 60
+  timeSeconds: 300
   playerScore: 14
   enemyScore: 19
   scoreLabel: {fileID: 1081545599}
