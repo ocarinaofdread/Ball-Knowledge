@@ -4,7 +4,8 @@ public enum HumanStateID
     CatchPlayer,
     ChaseHuman,
     Dribble,
-    Shoot
+    Shoot,
+    Wait
 }
 public interface HumanState
 {

@@ -46,6 +46,7 @@ public class PlayerScript : MonoBehaviour
     private int requiredButtonMashes;
     private int buttonMashes;
 
+    private bool shoot;
     private bool isBeingShot;
     private Vector3 thisShotVector;
     private float thisShotMultiplier;
@@ -87,9 +88,9 @@ public class PlayerScript : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (isBeingShot)
+        if (shoot)
         {
-            isBeingShot = false;
+            shoot = false;
 
             rigidbody.linearVelocity = Vector3.zero;
             rigidbody.AddForce(thisShotMultiplier * thisShotVector.normalized, ForceMode.VelocityChange);
@@ -97,7 +98,7 @@ public class PlayerScript : MonoBehaviour
             return;
         }
 
-        if (isBeingDribbled) return;
+        if (isBeingDribbled || isBeingShot) return;
 
         if (movement != Vector2.zero)
         {
@@ -193,8 +194,9 @@ public class PlayerScript : MonoBehaviour
 
     public void Shoot(Transform enemyShootTPPoint, Vector3 hoopPosition, float yDifference, float xDifference, float forceMult)
     {
-        isBeingDribbled = false;
+        shoot = true;
         isBeingShot = true;
+        isBeingDribbled = false;
 
         Vector3 force = hoopPosition - transform.position;
         force.y += yDifference;
@@ -213,7 +215,11 @@ public class PlayerScript : MonoBehaviour
         {
             rigidbody.AddForce(bounceForceMultiplier * Vector3.up, ForceMode.VelocityChange);
 
-            isBeingShot = false;
+            if (isBeingShot)
+            {
+                isBeingShot = false;
+                HumanAgent.WatchingBall = false;
+            }
         }
         //else if (collision.gameObject.CompareTag("Hoop"))
         //{

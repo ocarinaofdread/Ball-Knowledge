@@ -4,6 +4,7 @@ using UnityEngine.AI;
 public class HumanAgent : MonoBehaviour
 {
     public static HumanAgent AgentWithBall = null;
+    public static bool WatchingBall;
 
     // Publically-Accessible Fields
     [HideInInspector()] public HumanStateMachine stateMachine;
@@ -31,6 +32,7 @@ public class HumanAgent : MonoBehaviour
         stateMachine.RegisterState(new HumanDribbleState());
         stateMachine.RegisterState(new HumanChaseHumanState());
         stateMachine.RegisterState(new HumanShootState());
+        stateMachine.RegisterState(new HumanWaitState());
 
         stateMachine.ChangeState(initialState);
     }

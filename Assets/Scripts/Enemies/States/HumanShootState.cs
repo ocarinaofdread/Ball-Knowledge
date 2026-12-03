@@ -4,13 +4,17 @@ public class HumanShootState : HumanState
 {
     public void EnterState(HumanAgent agent)
     {
+        if (agent.displayStateChanges) Debug.Log(agent.name + " Entered shoot state");
+
+        HumanAgent.WatchingBall = true;
+
         agent.playerTransform.GetComponent<PlayerScript>().Shoot(agent.shootTeleportPositionTransform, 
             agent.hoopToShootTransform.position,
             Random.Range(agent.config.shootHeightMinAdd, agent.config.shootHeightMaxAdd),
             Random.Range(agent.config.shootHorizontalMinAdd, agent.config.shootHorizontalMaxAdd),
             agent.config.shootForceMultiplier);
 
-        agent.stateMachine.ChangeState(HumanStateID.ChasePlayer);
+        agent.stateMachine.ChangeState(HumanStateID.Wait);
     }
 
     public void ExitState(HumanAgent agent)
@@ -25,6 +29,6 @@ public class HumanShootState : HumanState
 
     public void Update(HumanAgent agent)
     {
-
+        
     }
 }
