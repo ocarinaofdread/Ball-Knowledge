@@ -10,6 +10,7 @@ public class HumanCatchPlayerState : HumanState
         agent.playerTransform.GetComponent<PlayerScript>().LockToEnemy(agent.transform, agent.teleportPositionTransform);
 
         HumanAgent.AgentWithBall = agent;
+        HumanAgent.AgentWithBall.navMeshAgent.avoidancePriority = 49;
         transitionTimer = 0;
     }
 
@@ -27,6 +28,7 @@ public class HumanCatchPlayerState : HumanState
     {
         if (!agent.playerTransform.IsChildOf(agent.transform))
         {
+            HumanAgent.AgentWithBall.navMeshAgent.avoidancePriority = 50;
             HumanAgent.AgentWithBall = null;
             agent.stateMachine.ChangeState(HumanStateID.ChasePlayer);
         }

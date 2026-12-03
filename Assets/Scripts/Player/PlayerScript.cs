@@ -51,6 +51,8 @@ public class PlayerScript : MonoBehaviour
     private Vector3 thisShotVector;
     private float thisShotMultiplier;
 
+    private bool isWaitingOnHalfCourt;
+
     // Private Readonly Variables
     private readonly int xHash = Animator.StringToHash("X");
     private readonly int yHash = Animator.StringToHash("Y");
@@ -98,7 +100,7 @@ public class PlayerScript : MonoBehaviour
             return;
         }
 
-        if (isBeingDribbled || isBeingShot) return;
+        if (isBeingDribbled || isBeingShot || isWaitingOnHalfCourt) return;
 
         if (movement != Vector2.zero)
         {
@@ -134,7 +136,8 @@ public class PlayerScript : MonoBehaviour
 
     public void HandleSuperJump()
     {
-        if (!isBeingDribbled && !isBeingShot && input.Player.Jump.IsPressed())
+        if (!isBeingDribbled && !isBeingShot && !isWaitingOnHalfCourt 
+            && input.Player.Jump.IsPressed())
         {
             if (charge < 1.0f)
             {
@@ -162,7 +165,7 @@ public class PlayerScript : MonoBehaviour
 
     public void HandleDribbleEscape()
     {
-        if (!isBeingShot && input.Player.Jump.WasPressedThisFrame())
+        if (!isBeingShot && !isWaitingOnHalfCourt && input.Player.Jump.WasPressedThisFrame())
         {
             buttonMashes++;
 
@@ -207,6 +210,20 @@ public class PlayerScript : MonoBehaviour
 
         transform.position = enemyShootTPPoint.position;
         transform.parent = defaultParent;
+    }
+
+    public void Scored()
+    {
+        isWaitingOnHalfCourt = true;
+        rigidbody.linearVelocity = Vector3.Scale(rigidbody.linearVelocity, new Vector3(0.1f, 1, 0.1f));
+    }
+
+    public void HalfCourt()
+    {
+        Debug.Log("Made it to half court!");
+
+        HumanAgent.PlayerScored = false;
+        isWaitingOnHalfCourt = false;
     }
 
     public void OnCollisionEnter(Collision collision)

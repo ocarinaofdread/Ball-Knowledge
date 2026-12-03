@@ -25,6 +25,9 @@ public class HoopDetection : MonoBehaviour
             if (scoringIsPointForPlayer)
             {
                 gameManager.UpdateScore(1, 0);
+
+                HumanAgent.PlayerScored = true;
+                other.GetComponent<PlayerScript>().Scored();
             }
             else
             {

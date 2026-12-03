@@ -28,6 +28,7 @@ public class HumanChasePlayerState : HumanState
         if (HumanAgent.AgentWithBall != null && HumanAgent.AgentWithBall != agent)
         {
             agent.stateMachine.ChangeState(HumanStateID.ChaseHuman);
+            return;
         }
 
         pathRefreshTimer += Time.deltaTime;

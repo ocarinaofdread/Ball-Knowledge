@@ -5,6 +5,7 @@ public class HumanAgent : MonoBehaviour
 {
     public static HumanAgent AgentWithBall = null;
     public static bool WatchingBall;
+    public static bool PlayerScored;
 
     // Publically-Accessible Fields
     [HideInInspector()] public HumanStateMachine stateMachine;
@@ -14,6 +15,7 @@ public class HumanAgent : MonoBehaviour
     public Transform hoopToShootTransform;
     public NavMeshAgent navMeshAgent;
     public HumanConfig config;
+    public bool onOpposingTeam;
     public bool displayStateChanges;
 
     // Inspector Fields

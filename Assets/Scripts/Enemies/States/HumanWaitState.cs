@@ -21,6 +21,14 @@ public class HumanWaitState : HumanState
     {
         if (!HumanAgent.WatchingBall)
         {
+            if (HumanAgent.PlayerScored)
+            {
+                if (!agent.onOpposingTeam)
+                {
+                    return;
+                }
+            }
+
             agent.stateMachine.ChangeState(HumanStateID.ChasePlayer);
         }
     }
