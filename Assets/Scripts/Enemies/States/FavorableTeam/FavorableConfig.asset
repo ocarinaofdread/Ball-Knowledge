@@ -15,10 +15,10 @@ MonoBehaviour:
   pathResetDelay: 0.5
   catchToDribbleDelay: 1.5
   ballStoppingDistance: 0
-  humanStoppingDistance: 2
+  humanStoppingDistance: 1.3
   hoopStoppingDistance: 2
   shootForceMultiplier: 8
   shootHeightMinAdd: 5
   shootHeightMaxAdd: 5
-  shootHorizontalMinAdd: 0
-  shootHorizontalMaxAdd: 0
+  shootHorizontalMinAdd: -0.3
+  shootHorizontalMaxAdd: 0.3
