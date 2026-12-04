@@ -156,10 +156,10 @@ public class PlayerScript : MonoBehaviour
 
     public void HandleSuperJump()
     {
-        if (!isBeingDribbled && !isBeingShot && !isWaitingOnHalfCourt 
+        if (!isBeingDribbled && !isBeingShot && !isWaitingOnHalfCourt
             && input.Player.Jump.IsPressed())
         {
-            if (input.Player.Jump.WasPressedThisFrame())
+            if (input.Player.Jump.WasPressedThisFrame() || chargeTimer == 0.0f)
             {
                 audioSource.Play();
             }
@@ -228,15 +228,15 @@ public class PlayerScript : MonoBehaviour
         isBeingShot = true;
         isBeingDribbled = false;
 
+        transform.position = enemyShootTPPoint.position;
+        transform.parent = defaultParent;
+
         Vector3 force = hoopPosition - transform.position;
         force.y += yDifference;
         force.x += xDifference;
 
         thisShotVector = force;
         thisShotMultiplier = forceMult;
-
-        transform.position = enemyShootTPPoint.position;
-        transform.parent = defaultParent;
     }
 
     public void Scored()
