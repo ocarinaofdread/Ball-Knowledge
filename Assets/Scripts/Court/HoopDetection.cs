@@ -7,13 +7,20 @@ public class HoopDetection : MonoBehaviour
 
     [Space(10)]
     [SerializeField] private bool scoringIsPointForPlayer;
+
+    [Space(10)]
+    [SerializeField] private AudioClip playerScoreSFX;
+    [SerializeField] private AudioClip enemyScoreSFX;
+
     private Collider collider;
     private GameManager gameManager;
+    private AudioSource audioSource;
 
     private void Awake()
     {
         collider = GetComponent<Collider>();
         gameManager = FindAnyObjectByType<GameManager>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     public void OnTriggerEnter(Collider other)
@@ -24,6 +31,7 @@ public class HoopDetection : MonoBehaviour
 
             if (scoringIsPointForPlayer)
             {
+                audioSource.PlayOneShot(playerScoreSFX);
                 gameManager.UpdateScore(1, 0);
 
                 HumanAgent.PlayerScored = true;
@@ -31,6 +39,7 @@ public class HoopDetection : MonoBehaviour
             }
             else
             {
+                audioSource.PlayOneShot(enemyScoreSFX);
                 gameManager.UpdateScore(0, 1);
             }
         }

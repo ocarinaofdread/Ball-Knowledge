@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Floor
   - Hoop
+  - Backboard
   layers:
   - Default
   - TransparentFX

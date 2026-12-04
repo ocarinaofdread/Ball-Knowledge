@@ -24,6 +24,14 @@ public class PlayerScript : MonoBehaviour
     [SerializeField] private TextMeshProUGUI chargeLabel;
     [SerializeField] private PhysicsMaterial hoopBounceMaterial;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip[] dribbleSFX;
+    [SerializeField] private AudioClip[] shootSFX;
+    [SerializeField] private AudioClip superJumpSFX;
+    [SerializeField] private AudioClip rimSFX;
+    [SerializeField] private AudioClip backboardSFX;
+    [SerializeField] private AudioClip escapeSFX;
+
     [Header("Demo")]
     [SerializeField] private bool demoMode;
 
@@ -32,6 +40,7 @@ public class PlayerScript : MonoBehaviour
     private InputSystem_Actions input;
     private Animator animator;
     private Rigidbody rigidbody;
+    private AudioSource audioSource;
 
     // Components (External)
     private Camera mainCamera;
@@ -64,6 +73,7 @@ public class PlayerScript : MonoBehaviour
     {
         animator = GetComponentInChildren<Animator>();
         rigidbody = GetComponent<Rigidbody>();
+        audioSource = GetComponent<AudioSource>();
 
         mainCamera = GetComponentInChildren<Camera>();
         defaultParent = transform.parent;
@@ -104,6 +114,8 @@ public class PlayerScript : MonoBehaviour
             rigidbody.linearVelocity = Vector3.zero;
             rigidbody.AddForce(thisShotMultiplier * thisShotVector.normalized, ForceMode.VelocityChange);
 
+            audioSource.PlayOneShot(shootSFX[Random.Range(0, shootSFX.Length)]);
+
             return;
         }
 
@@ -124,6 +136,7 @@ public class PlayerScript : MonoBehaviour
         if (superJumpOnNextFixedUpdate)
         {
             rigidbody.AddForce(superJumpForceMultiplier * Vector3.up, ForceMode.VelocityChange);
+            audioSource.PlayOneShot(superJumpSFX);
             superJumpOnNextFixedUpdate = false;
         }
     }
@@ -146,6 +159,11 @@ public class PlayerScript : MonoBehaviour
         if (!isBeingDribbled && !isBeingShot && !isWaitingOnHalfCourt 
             && input.Player.Jump.IsPressed())
         {
+            if (input.Player.Jump.WasPressedThisFrame())
+            {
+                audioSource.Play();
+            }
+
             if (charge < 1.0f)
             {
                 chargeTimer += Time.deltaTime;
@@ -162,6 +180,7 @@ public class PlayerScript : MonoBehaviour
             // Timer goes down
             else if (charge > 0.0f)
             {
+                audioSource.Stop();
                 chargeTimer -= Time.deltaTime * 2;
             }
         }
@@ -175,6 +194,7 @@ public class PlayerScript : MonoBehaviour
         if (!isBeingShot && !isWaitingOnHalfCourt && input.Player.Jump.WasPressedThisFrame())
         {
             buttonMashes++;
+            audioSource.PlayOneShot(escapeSFX);
 
             if (buttonMashes >= requiredButtonMashes)
             {
@@ -238,6 +258,7 @@ public class PlayerScript : MonoBehaviour
         if (collision.gameObject.CompareTag("Floor"))
         {
             rigidbody.AddForce(bounceForceMultiplier * Vector3.up, ForceMode.VelocityChange);
+            audioSource.PlayOneShot(dribbleSFX[Random.Range(0, dribbleSFX.Length)]);
 
             if (isBeingShot)
             {
@@ -245,10 +266,14 @@ public class PlayerScript : MonoBehaviour
                 HumanAgent.WatchingBall = false;
             }
         }
-        //else if (collision.gameObject.CompareTag("Hoop"))
-        //{
-        //    rigidbody.AddForce(-reboundForceMultiplier * rigidbody.linearVelocity.normalized, ForceMode.VelocityChange);
-        //}
+        else if (collision.gameObject.CompareTag("Hoop"))
+        {
+            audioSource.PlayOneShot(rimSFX);
+        }
+        else if (collision.gameObject.CompareTag("Backboard"))
+        {
+            audioSource.PlayOneShot(backboardSFX);
+        }
     }
 
     void OnEnable()
