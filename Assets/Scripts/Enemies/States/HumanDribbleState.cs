@@ -28,12 +28,20 @@ public class HumanDribbleState : HumanState
             agent.handCollider.enabled = false;
             HumanAgent.AgentWithBall = null;
             agent.stateMachine.ChangeState(HumanStateID.ChasePlayer);
+            return;
         }
 
         if (agent.navMeshAgent.remainingDistance <= agent.config.hoopStoppingDistance 
             && (!agent.navMeshAgent.hasPath || agent.navMeshAgent.velocity.sqrMagnitude == 0f))
         {
             agent.stateMachine.ChangeState(HumanStateID.Shoot);
+            return;
         }
+
+        agent.playerTransform.position = new Vector3(
+            agent.teleportPositionTransform.position.x,
+            agent.playerTransform.position.y,
+            agent.teleportPositionTransform.position.z
+        );
     }
 }
