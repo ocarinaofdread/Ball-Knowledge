@@ -8,6 +8,7 @@ public class HumanShootState : HumanState
 
         HumanAgent.WatchingBall = true;
 
+        agent.handCollider.enabled = false;
         agent.playerTransform.GetComponent<PlayerScript>().Shoot(agent.shootTeleportPositionTransform, 
             agent.hoopToShootTransform.position,
             Random.Range(agent.config.shootHeightMinAdd, agent.config.shootHeightMaxAdd),

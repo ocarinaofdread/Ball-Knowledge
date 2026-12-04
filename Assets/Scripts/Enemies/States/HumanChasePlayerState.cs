@@ -34,7 +34,10 @@ public class HumanChasePlayerState : HumanState
         pathRefreshTimer += Time.deltaTime;
         if (pathRefreshTimer >= agent.config.pathResetDelay)
         {
-            agent.navMeshAgent.SetDestination(agent.playerTransform.position);
+            agent.navMeshAgent.SetDestination(
+                Vector3.Scale(agent.playerTransform.position, new Vector3(1, 0, 1))
+                + new Vector3(0, agent.transform.position.y, 0)
+            );
             pathRefreshTimer = 0;
         }
     }

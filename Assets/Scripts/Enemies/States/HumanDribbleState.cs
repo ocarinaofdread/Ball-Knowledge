@@ -25,6 +25,7 @@ public class HumanDribbleState : HumanState
     {
         if (!agent.playerTransform.IsChildOf(agent.transform))
         {
+            agent.handCollider.enabled = false;
             HumanAgent.AgentWithBall = null;
             agent.stateMachine.ChangeState(HumanStateID.ChasePlayer);
         }

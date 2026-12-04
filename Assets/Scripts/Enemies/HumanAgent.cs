@@ -13,6 +13,7 @@ public class HumanAgent : MonoBehaviour
     public Transform teleportPositionTransform;
     public Transform shootTeleportPositionTransform;
     public Transform hoopToShootTransform;
+    public Collider handCollider;
     public NavMeshAgent navMeshAgent;
     public HumanConfig config;
     public bool onOpposingTeam;

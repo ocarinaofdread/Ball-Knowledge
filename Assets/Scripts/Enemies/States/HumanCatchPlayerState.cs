@@ -7,6 +7,8 @@ public class HumanCatchPlayerState : HumanState
     {
         if (agent.displayStateChanges) Debug.Log(agent.name + " Entered caught player state");
 
+        agent.handCollider.enabled = true;
+
         agent.playerTransform.GetComponent<PlayerScript>().LockToEnemy(agent.transform, agent.teleportPositionTransform);
 
         HumanAgent.AgentWithBall = agent;
@@ -28,8 +30,10 @@ public class HumanCatchPlayerState : HumanState
     {
         if (!agent.playerTransform.IsChildOf(agent.transform))
         {
-            HumanAgent.AgentWithBall.navMeshAgent.avoidancePriority = 50;
+            agent.handCollider.enabled = false;
+
             HumanAgent.AgentWithBall = null;
+            agent.navMeshAgent.avoidancePriority = 50;
             agent.stateMachine.ChangeState(HumanStateID.ChasePlayer);
         }
 
