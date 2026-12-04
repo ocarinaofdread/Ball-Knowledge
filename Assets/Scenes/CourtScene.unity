@@ -297,7 +297,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8014227140707307207, guid: e1e1bd62541b34f4ba10d9d472ad9a53, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1039145042}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e1e1bd62541b34f4ba10d9d472ad9a53, type: 3}
 --- !u!4 &315841153 stripped
@@ -1233,7 +1236,7 @@ PrefabInstance:
     - target: {fileID: 2674299608581174456, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
       propertyPath: hoopToShootTransform
       value: 
-      objectReference: {fileID: 942571551}
+      objectReference: {fileID: 1224499726}
     - target: {fileID: 2968474048667938224, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.2419711
@@ -1426,7 +1429,7 @@ PrefabInstance:
     - target: {fileID: 4390779172293940203, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
       propertyPath: hoopToShootTransform
       value: 
-      objectReference: {fileID: 315841153}
+      objectReference: {fileID: 1039145042}
     - target: {fileID: 8887964346682332578, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
       propertyPath: m_Name
       value: Human (Enemy) (4)
@@ -1841,7 +1844,7 @@ PrefabInstance:
     - target: {fileID: 2674299608581174456, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
       propertyPath: hoopToShootTransform
       value: 
-      objectReference: {fileID: 942571551}
+      objectReference: {fileID: 1224499726}
     - target: {fileID: 2968474048667938224, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.2419711
@@ -1918,7 +1921,7 @@ PrefabInstance:
     - target: {fileID: 2674299608581174456, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
       propertyPath: hoopToShootTransform
       value: 
-      objectReference: {fileID: 942571551}
+      objectReference: {fileID: 1224499726}
     - target: {fileID: 2968474048667938224, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.2419711
@@ -2032,7 +2035,7 @@ PrefabInstance:
     - target: {fileID: 4390779172293940203, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
       propertyPath: hoopToShootTransform
       value: 
-      objectReference: {fileID: 315841153}
+      objectReference: {fileID: 1039145042}
     - target: {fileID: 8887964346682332578, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
       propertyPath: m_Name
       value: Human (Enemy) (2)
@@ -2101,7 +2104,7 @@ PrefabInstance:
     - target: {fileID: 4390779172293940203, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
       propertyPath: hoopToShootTransform
       value: 
-      objectReference: {fileID: 315841153}
+      objectReference: {fileID: 1039145042}
     - target: {fileID: 8887964346682332578, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
       propertyPath: m_Name
       value: Human (Enemy) (1)
@@ -2115,6 +2118,37 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
+--- !u!1 &1039145041
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1039145042}
+  m_Layer: 0
+  m_Name: PlayerHoopShot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1039145042
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1039145041}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 315841153}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1081545597
 GameObject:
   m_ObjectHideFlags: 0
@@ -2517,6 +2551,37 @@ Transform:
   - {fileID: 503666787}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1224499725
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1224499726}
+  m_Layer: 0
+  m_Name: EnemyHoopShot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1224499726
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1224499725}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 942571551}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1284638522 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5041330688588469919, guid: 8879c479fca77ac45a7d44a02e2d1dc5, type: 3}
@@ -2670,7 +2735,7 @@ PrefabInstance:
     - target: {fileID: 2674299608581174456, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
       propertyPath: hoopToShootTransform
       value: 
-      objectReference: {fileID: 942571551}
+      objectReference: {fileID: 1224499726}
     - target: {fileID: 2968474048667938224, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.2419711
@@ -2878,7 +2943,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fee1cd2b25d796498fa6870ca76bdd6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  timeSeconds: 300
+  timeSeconds: 20
   playerScore: 14
   enemyScore: 19
   scoreLabel: {fileID: 1081545599}
@@ -2953,7 +3018,7 @@ PrefabInstance:
     - target: {fileID: 4390779172293940203, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
       propertyPath: hoopToShootTransform
       value: 
-      objectReference: {fileID: 315841153}
+      objectReference: {fileID: 1039145042}
     - target: {fileID: 8887964346682332578, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
       propertyPath: m_Name
       value: Human (Enemy) (3)
@@ -3168,7 +3233,7 @@ PrefabInstance:
     - target: {fileID: 4390779172293940203, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
       propertyPath: hoopToShootTransform
       value: 
-      objectReference: {fileID: 315841153}
+      objectReference: {fileID: 1039145042}
     - target: {fileID: 8887964346682332578, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
       propertyPath: m_Name
       value: Human (Enemy)
@@ -3236,7 +3301,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8014227140707307207, guid: e1e1bd62541b34f4ba10d9d472ad9a53, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1224499726}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e1e1bd62541b34f4ba10d9d472ad9a53, type: 3}
 --- !u!1001 &8259772867085960151
@@ -3330,7 +3398,7 @@ PrefabInstance:
     - target: {fileID: 2674299608581174456, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
       propertyPath: hoopToShootTransform
       value: 
-      objectReference: {fileID: 942571551}
+      objectReference: {fileID: 1224499726}
     - target: {fileID: 2968474048667938224, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.37

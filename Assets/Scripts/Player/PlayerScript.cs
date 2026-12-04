@@ -24,6 +24,9 @@ public class PlayerScript : MonoBehaviour
     [SerializeField] private TextMeshProUGUI chargeLabel;
     [SerializeField] private PhysicsMaterial hoopBounceMaterial;
 
+    [Header("Demo")]
+    [SerializeField] private bool demoMode;
+
     // Components (Self)
     private Vector2 movement;
     private InputSystem_Actions input;
@@ -74,6 +77,8 @@ public class PlayerScript : MonoBehaviour
 
     void Update()
     {
+        if (demoMode) return;
+
         HandleAnimation();
         HandleRotation();
         HandleSuperJump();
@@ -90,6 +95,8 @@ public class PlayerScript : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (demoMode) return;
+
         if (shoot)
         {
             shoot = false;

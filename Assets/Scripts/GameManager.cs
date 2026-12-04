@@ -27,7 +27,6 @@ public class GameManager : MonoBehaviour
     {
         if (gameOver) return;
 
-
         scoreLabel.text = playerScore + "-" + enemyScore;
         timeLabel.text = string.Format("{0:D2}:{1:D2}", minutes, seconds);
 
@@ -59,5 +58,7 @@ public class GameManager : MonoBehaviour
     public void GameOver()
     {
         gameOver = true;
+
+        FindAnyObjectByType<ApplicationManager>().ChangeToEndScene(playerScore - enemyScore);
     }
 }
