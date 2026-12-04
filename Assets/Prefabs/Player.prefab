@@ -1266,6 +1266,7 @@ GameObject:
   - component: {fileID: 5301503219755595357}
   - component: {fileID: 704801500851315284}
   - component: {fileID: 5467919324667222360}
+  - component: {fileID: 1540788663573397035}
   m_Layer: 5
   m_Name: Ball
   m_TagString: Untagged
@@ -1383,3 +1384,16 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!210 &1540788663573397035
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8937906525668820226}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 1
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0
