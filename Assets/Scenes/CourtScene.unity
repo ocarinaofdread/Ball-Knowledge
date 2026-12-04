@@ -272,8 +272,12 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5000334126052488170, guid: e1e1bd62541b34f4ba10d9d472ad9a53, type: 3}
+      propertyPath: m_Size.z
+      value: 0.14672571
+      objectReference: {fileID: 0}
+    - target: {fileID: 5000334126052488170, guid: e1e1bd62541b34f4ba10d9d472ad9a53, type: 3}
       propertyPath: m_Center.z
-      value: 0.4425711
+      value: 0.45777276
       objectReference: {fileID: 0}
     - target: {fileID: 7960539778929997000, guid: e1e1bd62541b34f4ba10d9d472ad9a53, type: 3}
       propertyPath: m_Center.z
@@ -1258,9 +1262,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1118552084}
     - target: {fileID: 2674299608581174456, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
+      propertyPath: displayStateChanges
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2674299608581174456, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
       propertyPath: hoopToShootTransform
       value: 
       objectReference: {fileID: 1224499726}
+    - target: {fileID: 2674299608581174456, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
+      propertyPath: displayAgentWithBallReasons
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2968474048667938224, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.2419711
@@ -1451,9 +1463,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1118552084}
     - target: {fileID: 4390779172293940203, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
+      propertyPath: displayStateChanges
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390779172293940203, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
       propertyPath: hoopToShootTransform
       value: 
       objectReference: {fileID: 1039145042}
+    - target: {fileID: 4390779172293940203, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
+      propertyPath: displayAgentWithBallReasons
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8887964346682332578, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
       propertyPath: m_Name
       value: Human (Enemy) (4)
@@ -1866,9 +1886,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1118552084}
     - target: {fileID: 2674299608581174456, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
+      propertyPath: displayStateChanges
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2674299608581174456, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
       propertyPath: hoopToShootTransform
       value: 
       objectReference: {fileID: 1224499726}
+    - target: {fileID: 2674299608581174456, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
+      propertyPath: displayAgentWithBallReasons
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2968474048667938224, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.2419711
@@ -1943,9 +1971,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1118552084}
     - target: {fileID: 2674299608581174456, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
+      propertyPath: displayStateChanges
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2674299608581174456, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
       propertyPath: hoopToShootTransform
       value: 
       objectReference: {fileID: 1224499726}
+    - target: {fileID: 2674299608581174456, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
+      propertyPath: displayAgentWithBallReasons
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2968474048667938224, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.2419711
@@ -2057,9 +2093,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1118552084}
     - target: {fileID: 4390779172293940203, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
+      propertyPath: displayStateChanges
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390779172293940203, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
       propertyPath: hoopToShootTransform
       value: 
       objectReference: {fileID: 1039145042}
+    - target: {fileID: 4390779172293940203, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
+      propertyPath: displayAgentWithBallReasons
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8887964346682332578, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
       propertyPath: m_Name
       value: Human (Enemy) (2)
@@ -2126,9 +2170,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1118552084}
     - target: {fileID: 4390779172293940203, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
+      propertyPath: displayStateChanges
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390779172293940203, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
       propertyPath: hoopToShootTransform
       value: 
       objectReference: {fileID: 1039145042}
+    - target: {fileID: 4390779172293940203, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
+      propertyPath: displayAgentWithBallReasons
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8887964346682332578, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
       propertyPath: m_Name
       value: Human (Enemy) (1)
@@ -2757,9 +2809,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1118552084}
     - target: {fileID: 2674299608581174456, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
+      propertyPath: displayStateChanges
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2674299608581174456, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
       propertyPath: hoopToShootTransform
       value: 
       objectReference: {fileID: 1224499726}
+    - target: {fileID: 2674299608581174456, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
+      propertyPath: displayAgentWithBallReasons
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2968474048667938224, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.2419711
@@ -3138,9 +3198,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1118552084}
     - target: {fileID: 4390779172293940203, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
+      propertyPath: displayStateChanges
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390779172293940203, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
       propertyPath: hoopToShootTransform
       value: 
       objectReference: {fileID: 1039145042}
+    - target: {fileID: 4390779172293940203, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
+      propertyPath: displayAgentWithBallReasons
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8887964346682332578, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
       propertyPath: m_Name
       value: Human (Enemy) (3)
@@ -3353,9 +3421,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1118552084}
     - target: {fileID: 4390779172293940203, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
+      propertyPath: displayStateChanges
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4390779172293940203, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
       propertyPath: hoopToShootTransform
       value: 
       objectReference: {fileID: 1039145042}
+    - target: {fileID: 4390779172293940203, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
+      propertyPath: displayAgentWithBallReasons
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8887964346682332578, guid: 9da9a067753bba84eae68228bb72a24a, type: 3}
       propertyPath: m_Name
       value: Human (Enemy)
@@ -3380,6 +3456,14 @@ PrefabInstance:
     - target: {fileID: 2628206497001831741, guid: e1e1bd62541b34f4ba10d9d472ad9a53, type: 3}
       propertyPath: m_Name
       value: EnemyHoop
+      objectReference: {fileID: 0}
+    - target: {fileID: 5000334126052488170, guid: e1e1bd62541b34f4ba10d9d472ad9a53, type: 3}
+      propertyPath: m_Size.z
+      value: 0.13704312
+      objectReference: {fileID: 0}
+    - target: {fileID: 5000334126052488170, guid: e1e1bd62541b34f4ba10d9d472ad9a53, type: 3}
+      propertyPath: m_Center.z
+      value: 0.43147856
       objectReference: {fileID: 0}
     - target: {fileID: 8014227140707307207, guid: e1e1bd62541b34f4ba10d9d472ad9a53, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3578,9 +3662,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1118552084}
     - target: {fileID: 2674299608581174456, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
+      propertyPath: displayStateChanges
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2674299608581174456, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
       propertyPath: hoopToShootTransform
       value: 
       objectReference: {fileID: 1224499726}
+    - target: {fileID: 2674299608581174456, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
+      propertyPath: displayAgentWithBallReasons
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2968474048667938224, guid: 5de67c8884158434199bb50be7fe1e2e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.37

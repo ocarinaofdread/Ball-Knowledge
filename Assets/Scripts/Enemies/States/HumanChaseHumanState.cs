@@ -32,6 +32,11 @@ public class HumanChaseHumanState : HumanState
 
         if (HumanAgent.AgentWithBall == null)
         {
+            if (agent.displayAgentWithBallReasons)
+            {
+                Debug.Log(agent.name + " detects AgentWithBall as null. Switching to ChasePlayer");
+            }
+
             agent.stateMachine.ChangeState(HumanStateID.ChasePlayer);
             return;
         }

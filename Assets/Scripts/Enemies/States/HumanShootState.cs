@@ -20,6 +20,11 @@ public class HumanShootState : HumanState
 
     public void ExitState(HumanAgent agent)
     {
+        if (agent.displayAgentWithBallReasons)
+        {
+            Debug.Log(agent.name + " shot the player. AgentWithBall set to null");
+        }
+
         HumanAgent.AgentWithBall = null;
     }
 

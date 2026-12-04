@@ -6,6 +6,7 @@ public class HumanCatchPlayerState : HumanState
     public void EnterState(HumanAgent agent)
     {
         if (agent.displayStateChanges) Debug.Log(agent.name + " Entered caught player state");
+        if (agent.displayAgentWithBallReasons) Debug.Log(agent.name + " caught player. AgentWithBall set to " + agent.name);
 
         agent.handCollider.enabled = true;
 
@@ -30,6 +31,10 @@ public class HumanCatchPlayerState : HumanState
     {
         if (!agent.playerTransform.IsChildOf(agent.transform))
         {
+            if (agent.displayAgentWithBallReasons)
+            {
+                Debug.Log(agent.name + " no longer detects player as child. AgentWithBall set to null");
+            }
             agent.handCollider.enabled = false;
 
             HumanAgent.AgentWithBall = null;

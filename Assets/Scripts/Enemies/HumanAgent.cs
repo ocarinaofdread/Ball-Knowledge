@@ -17,7 +17,10 @@ public class HumanAgent : MonoBehaviour
     public NavMeshAgent navMeshAgent;
     public HumanConfig config;
     public bool onOpposingTeam;
+
+    [Header("Debug")]
     public bool displayStateChanges;
+    public bool displayAgentWithBallReasons;
 
     // Inspector Fields
     [SerializeField] private HumanStateID initialState;
@@ -47,8 +50,9 @@ public class HumanAgent : MonoBehaviour
 
     public void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("Player") && stateMachine.currentState == HumanStateID.ChasePlayer)
         {
+
             stateMachine.ChangeState(HumanStateID.CatchPlayer);
         }
     }

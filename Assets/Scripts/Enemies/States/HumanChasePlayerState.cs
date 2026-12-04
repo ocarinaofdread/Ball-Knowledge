@@ -25,8 +25,19 @@ public class HumanChasePlayerState : HumanState
 
     public void Update(HumanAgent agent)
     {
+        if (HumanAgent.PlayerScored && !agent.onOpposingTeam)
+        {
+            agent.stateMachine.ChangeState(HumanStateID.Wait);
+            return;
+        }
+
         if (HumanAgent.AgentWithBall != null && HumanAgent.AgentWithBall != agent)
         {
+            if (agent.displayAgentWithBallReasons)
+            {
+                Debug.Log(agent.name + " detects AgentWithBall as not null. Switching to ChaseHuman");
+            }
+
             agent.stateMachine.ChangeState(HumanStateID.ChaseHuman);
             return;
         }
