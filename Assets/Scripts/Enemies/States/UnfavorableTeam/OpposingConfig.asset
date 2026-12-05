@@ -20,5 +20,5 @@ MonoBehaviour:
   shootForceMultiplier: 8
   shootHeightMinAdd: 5
   shootHeightMaxAdd: 5
-  shootHorizontalMinAdd: 0
-  shootHorizontalMaxAdd: 0
+  shootHorizontalMinAdd: -0.1
+  shootHorizontalMaxAdd: 0.1
