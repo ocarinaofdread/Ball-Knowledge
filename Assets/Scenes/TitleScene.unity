@@ -883,12 +883,14 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: " Make DeMarcus proud.\n<size=7><color=#BCBCBC>\n   Move around with </color><color=\"blue\">WASD</color><color=#BCBCBC>.\n\n  
-    Charge and release a </color><color=\"red\">Super Jump</color><color=#BCBCBC>
-    with </color><color=\"blue\">SPACE</color><color=#BCBCBC>.\n\n   When being dribbled,
-    mash </color><color=\"blue\">SPACE</color><color=#BCBCBC> to escape.\n\n   After
-    scoring in your own basket, you must wait \n   until the opposing team brings
-    you to half court \n   before you may move/escape. "
+  m_text: " Fulfill DeMarcus's dream.\n<size=7><color=#BCBCBC>\n   Move around with
+    </color><color=\"blue\">WASD</color><color=#BCBCBC>. Charge and release a \n  
+    </color><color=\"red\">Super Jump</color><color=#BCBCBC> with </color><color=\"blue\">SPACE</color><color=#BCBCBC>.\n\n  
+    When being dribbled, mash </color><color=\"blue\">SPACE</color><color=#BCBCBC>
+    to escape.\n\n   After scoring in your own basket, you must wait \n   until the
+    opposing team brings you to half court \n   before you may move/escape.\n\n  
+    DeMarcus is on the WHITE JERSEY team. The \n   other team is yellow, and their
+    basket is north. "
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7bbac915d23a80e41bfa57f4f02f1f0d, type: 2}
   m_sharedMaterial: {fileID: -3204317283912789831, guid: 7bbac915d23a80e41bfa57f4f02f1f0d, type: 2}
