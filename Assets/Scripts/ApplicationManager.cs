@@ -25,6 +25,11 @@ public class ApplicationManager : MonoBehaviour
         canvasGroup = GetComponentInChildren<CanvasGroup>();
     }
 
+    public void ChangeToScene(string sceneName)
+    {
+        SceneManager.LoadSceneAsync(sceneName);
+    }
+
     public void ChangeToSceneFade(string sceneName)
     {
         StartCoroutine(FadeOut(sceneName));

@@ -11,4 +11,9 @@ public class ApplicationManagerReference : MonoBehaviour
     {
         FindAnyObjectByType<ApplicationManager>().ChangeToEndScene(results);
     }
+
+    public void ChangeToScene(string sceneName)
+    {
+        FindAnyObjectByType<ApplicationManager>().ChangeToScene(sceneName);
+    }
 }
