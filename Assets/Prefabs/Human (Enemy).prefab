@@ -197,7 +197,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 62d9a52a7896ca04db994cc0544061c4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -816,4 +816,5 @@ MonoBehaviour:
   config: {fileID: 11400000, guid: d31cde2a888c6ec42b01af2f79a95cd5, type: 2}
   onOpposingTeam: 1
   displayStateChanges: 1
+  displayAgentWithBallReasons: 0
   initialState: 0
